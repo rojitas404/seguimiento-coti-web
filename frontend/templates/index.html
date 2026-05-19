@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trading Bot — Dashboard</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/luxon@3.4.4/build/global/luxon.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-luxon@1.3.1/dist/chartjs-adapter-luxon.umd.min.js"></script>
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+  <header>
+    <div class="logo">📈 Trading Bot</div>
+    <div id="broker-badge" class="badge">—</div>
+    <div id="strategy-badge" class="badge strategy">—</div>
+    <div class="controls">
+      <button id="btn-stop" class="btn danger">⏹ Detener</button>
+      <button id="btn-start" class="btn success" style="display:none">▶ Iniciar</button>
+    </div>
+    <div id="status-dot" class="dot dot-idle" title="Estado del bot"></div>
+  </header>
+
+  <main>
+    <!-- KPIs -->
+    <section class="kpis">
+      <div class="kpi-card">
+        <span class="kpi-label">Capital inicial</span>
+        <span id="kpi-initial" class="kpi-value">—</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">Portafolio total</span>
+        <span id="kpi-portfolio" class="kpi-value">—</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">P&L total</span>
+        <span id="kpi-pnl" class="kpi-value neutral">—</span>
+      </div>
+      <div class="kpi-card highlight">
+        <span class="kpi-label">Rendimiento</span>
+        <span id="kpi-pct" class="kpi-value neutral">—</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">Efectivo libre</span>
+        <span id="kpi-cash" class="kpi-value">—</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">P&L no realizado</span>
+        <span id="kpi-unrealized" class="kpi-value neutral">—</span>
+      </div>
+    </section>
+
+    <div class="grid-2">
+      <!-- Gráfica P&L -->
+      <div class="card">
+        <h2>Evolución P&L</h2>
+        <canvas id="chart-pnl"></canvas>
+      </div>
+
+      <!-- Posiciones abiertas -->
+      <div class="card">
+        <h2>Posiciones abiertas</h2>
+        <div id="positions-container">
+          <p class="empty-msg">Sin posiciones abiertas</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <!-- Log de actividad -->
+      <div class="card tall">
+        <h2>Actividad en tiempo real</h2>
+        <div id="log-container"></div>
+      </div>
+
+      <!-- Órdenes ejecutadas -->
+      <div class="card tall">
+        <h2>Órdenes ejecutadas</h2>
+        <table id="orders-table">
+          <thead>
+            <tr>
+              <th>Hora</th><th>Símbolo</th><th>Lado</th>
+              <th>Cant.</th><th>Precio</th><th>Estado</th>
+            </tr>
+          </thead>
+          <tbody id="orders-body"></tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <script src="/static/js/dashboard.js"></script>
+</body>
+</html>
